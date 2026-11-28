@@ -1,24 +1,12 @@
-/* ==========================================================================
-   quiz.js — Quiz de opción múltiple sobre la trilogía (Curiosidades)
-   Cada pregunta es un <fieldset> con su respuesta en data-correcta.
-   Al enviar, si faltan respuestas avisa cuáles; si están todas, corrige
-   cada pregunta, muestra la explicación y el puntaje final.
-   Sin JavaScript el quiz queda oculto, porque no se podría corregir.
-   ========================================================================== */
-
-/* Devuelve las preguntas que todavía no tienen una opción elegida */
 const preguntasSinResponder = (preguntas) =>
     preguntas.filter((pregunta) => pregunta.querySelector('input:checked') === null);
 
-/* Devuelve el texto de la opción con el valor indicado dentro de una pregunta */
 const textoDeOpcion = (pregunta, valor) => {
     const opcion = pregunta.querySelector(`input[value="${valor}"]`);
 
     return pregunta.querySelector(`label[for="${opcion.id}"]`).textContent;
 };
 
-/* Marca una pregunta como correcta o incorrecta, con texto además del color,
-   y muestra su explicación. Devuelve true si se acertó */
 const corregirPregunta = (pregunta) => {
     const correcta = pregunta.dataset.correcta;
     const elegida = pregunta.querySelector('input:checked').value;
@@ -39,7 +27,6 @@ const corregirPregunta = (pregunta) => {
     return acerto;
 };
 
-/* Elige un comentario según la proporción de respuestas correctas */
 const comentarioSegunPuntaje = (aciertos, total) => {
     let comentario = 'Un gran poder conlleva una gran responsabilidad… de repasar. ¡Probá de nuevo!';
 
@@ -54,7 +41,6 @@ const comentarioSegunPuntaje = (aciertos, total) => {
     return comentario;
 };
 
-/* Arma el aviso de cuántas preguntas faltan responder */
 const mensajeDeFaltantes = (cantidad) => {
     let mensaje = `Te faltan responder ${cantidad} preguntas. Completalas para ver tu resultado.`;
 
@@ -65,14 +51,12 @@ const mensajeDeFaltantes = (cantidad) => {
     return mensaje;
 };
 
-/* Avisa que faltan respuestas y lleva el foco a la primera sin responder */
 const avisarPreguntasFaltantes = (resultado, faltantes) => {
     resultado.textContent = mensajeDeFaltantes(faltantes.length);
     resultado.classList.add('quiz__resultado--aviso');
     faltantes[0].querySelector('input').focus();
 };
 
-/* Corrige todas las preguntas, muestra el puntaje y lleva el foco al resultado */
 const mostrarPuntaje = (preguntas, resultado, reintentar) => {
     const aciertos = preguntas.map(corregirPregunta).filter((acerto) => acerto).length;
 
@@ -82,7 +66,6 @@ const mostrarPuntaje = (preguntas, resultado, reintentar) => {
     resultado.focus();
 };
 
-/* Al enviar el quiz: si faltan respuestas avisa, y si no, corrige */
 const corregirQuiz = (evento, preguntas, resultado, reintentar) => {
     const faltantes = preguntasSinResponder(preguntas);
 
@@ -95,8 +78,6 @@ const corregirQuiz = (evento, preguntas, resultado, reintentar) => {
     }
 };
 
-/* Saca las marcas de corrección de todas las preguntas y vuelve el foco a la primera
-   (el formulario ya desmarca las opciones solo, porque el botón es type="reset") */
 const reiniciarQuiz = (preguntas, resultado, reintentar) => {
     preguntas.forEach((pregunta) => {
         pregunta.classList.remove('quiz__pregunta--correcta', 'quiz__pregunta--incorrecta');
@@ -109,7 +90,6 @@ const reiniciarQuiz = (preguntas, resultado, reintentar) => {
     preguntas[0].querySelector('input').focus();
 };
 
-/* Muestra el quiz y conecta el envío y el reinicio, si la página lo tiene */
 const iniciarQuiz = () => {
     const seccion = document.getElementById('quiz');
     const formulario = document.querySelector('.quiz');

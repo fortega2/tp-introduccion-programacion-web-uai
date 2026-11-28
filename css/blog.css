@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Blog — estilos propios de blog.html
-   Se carga solo en esa página, después de estilos.css, y usa sus variables.
-   ========================================================================== */
-
-/* Lista de entradas en una sola columna, con el ancho de lectura */
 .entradas {
     display: grid;
     gap: var(--espacio-l);
@@ -25,7 +19,6 @@
     margin-block-end: var(--espacio-s);
 }
 
-/* Fecha, categoría y autor de cada entrada */
 .entrada__meta {
     display: flex;
     flex-wrap: wrap;
@@ -36,7 +29,6 @@
     font-size: var(--texto-chico);
 }
 
-/* La categoría se escribe con texto, no solo con un color */
 .entrada__categoria {
     padding: 0 var(--espacio-s);
     color: var(--color-texto);

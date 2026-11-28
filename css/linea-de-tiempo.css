@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Línea de tiempo — estilos propios de linea-de-tiempo.html
-   Se carga solo en esa página, después de estilos.css, y usa sus variables.
-   ========================================================================== */
-
-/* Lista de eventos con una línea vertical a la izquierda */
 .linea-tiempo {
     position: relative;
     max-width: var(--ancho-lectura);
@@ -18,7 +12,6 @@
     margin-block-end: var(--espacio-l);
 }
 
-/* Punto sobre la línea que marca cada evento */
 .evento::before {
     content: "";
     position: absolute;
@@ -40,9 +33,6 @@
     margin-block-end: 0;
 }
 
-/* ---------- Acordeón (lo arma linea-de-tiempo.js) ---------- */
-
-/* Botón general para desplegar o plegar todos los eventos */
 .linea-tiempo__control {
     margin-block-start: var(--espacio-s);
     border: 0;
@@ -53,16 +43,11 @@
     display: none;
 }
 
-/* Con JavaScript el botón ocupa su lugar desde el primer pintado,
-   invisible hasta que linea-de-tiempo.js lo muestra */
 .con-js .linea-tiempo__control[hidden] {
     display: inline-block;
     visibility: hidden;
 }
 
-/* Mientras linea-de-tiempo.js todavía no armó el acordeón, el CSS ya
-   lo dibuja plegado: el título con el alto y la sangría del botón y el
-   detalle oculto. Así la página no salta cuando el script se ejecuta */
 .con-js .evento:not(:has(.evento__boton)) h3 {
     display: flex;
     align-items: center;
@@ -74,8 +59,6 @@
     display: none;
 }
 
-/* El título del evento se vuelve un botón que ocupa todo el ancho
-   y conserva la tipografía del <h3> */
 .evento__boton {
     display: flex;
     align-items: center;
@@ -92,8 +75,6 @@
     cursor: pointer;
 }
 
-/* Con el acordeón el título es más alto: el punto de la línea baja
-   para quedar centrado con el texto */
 .con-js .evento::before {
     top: 0.875rem;
 }
@@ -102,8 +83,6 @@
     color: var(--color-enlace);
 }
 
-/* Flecha que indica el estado: apunta a la derecha cuando el evento
-   está plegado y gira hacia abajo cuando se despliega */
 .evento__boton::before {
     content: "";
     flex-shrink: 0;

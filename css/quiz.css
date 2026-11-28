@@ -1,16 +1,9 @@
-/* ==========================================================================
-   Quiz — estilos propios de curiosidades.html
-   Se carga solo en esa página, después de estilos.css, y usa sus variables.
-   ========================================================================== */
-
-/* Preguntas en una columna, con el ancho de lectura */
 .quiz {
     display: grid;
     gap: var(--espacio-l);
     max-width: var(--ancho-lectura);
 }
 
-/* Cada pregunta es una tarjeta; el borde izquierdo marca la corrección */
 .quiz__pregunta {
     min-width: 0;
     margin: 0;
@@ -35,7 +28,6 @@
     gap: var(--espacio-xs);
 }
 
-/* Opción: radio y texto alineados, con un área cómoda para tocar */
 .quiz__opcion {
     display: flex;
     align-items: center;
@@ -55,7 +47,6 @@
     cursor: pointer;
 }
 
-/* Corrección: el texto dice "Correcto" o "Incorrecto"; el color acompaña */
 .quiz__correccion {
     margin: var(--espacio-s) 0 var(--espacio-xs);
     font-weight: 700;
@@ -82,7 +73,6 @@
     color: var(--color-acento);
 }
 
-/* Botones de enviar y volver a intentar */
 .quiz__acciones {
     display: flex;
     flex-wrap: wrap;
@@ -114,7 +104,6 @@
     display: none;
 }
 
-/* Resultado final o aviso de preguntas faltantes */
 .quiz__resultado {
     margin: 0;
     font-size: 1.1875rem;

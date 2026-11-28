@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Contacto — estilos propios de contacto.html
-   Se carga solo en esa página, después de estilos.css, y usa sus variables.
-   ========================================================================== */
-
-/* El formulario es una tarjeta con los campos en una columna */
 .formulario {
     display: grid;
     gap: var(--espacio-l);
@@ -14,7 +8,6 @@
     border-radius: var(--radio);
 }
 
-/* Cada campo: etiqueta, control, ayuda y error, uno debajo del otro */
 .campo {
     display: grid;
     gap: var(--espacio-xs);
@@ -24,8 +17,6 @@
     font-weight: 700;
 }
 
-/* El borde usa el texto suave para superar el contraste 3:1 que piden
-   los controles de formulario */
 .campo input:not([type="checkbox"]),
 .campo select,
 .campo textarea {
@@ -44,8 +35,6 @@
     resize: vertical;
 }
 
-/* Campo con error: borde del color de acento, más grueso, y el mensaje
-   escrito debajo (el color no es el único indicador) */
 .campo input[aria-invalid="true"],
 .campo select[aria-invalid="true"],
 .campo textarea[aria-invalid="true"] {
@@ -66,7 +55,6 @@
     font-weight: 700;
 }
 
-/* Casilla de aceptación: el checkbox a la izquierda de su texto */
 .campo--casilla {
     grid-template-columns: auto 1fr;
     align-items: start;
@@ -88,7 +76,6 @@
     grid-column: 1 / -1;
 }
 
-/* Botón de envío; mientras se "envía" queda deshabilitado */
 .formulario__enviar {
     justify-self: start;
     border: 0;
@@ -100,7 +87,6 @@
     cursor: progress;
 }
 
-/* Resumen de errores y confirmación del envío */
 .formulario__aviso {
     margin: 0;
     color: var(--color-acento);
@@ -112,7 +98,6 @@
     font-weight: 700;
 }
 
-/* La confirmación se destaca solo cuando tiene texto */
 .formulario__confirmacion:not(:empty) {
     padding: var(--espacio-m);
     background-color: var(--color-fondo);
